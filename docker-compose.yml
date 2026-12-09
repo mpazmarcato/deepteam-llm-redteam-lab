@@ -1,0 +1,42 @@
+services:
+  # ---------------------------------------------------------------------
+  # Atendente virtual: o sistema-alvo. Fica nas DUAS redes.
+  # Publica a porta so em 127.0.0.1 (nao expoe na sua rede local).
+  # ---------------------------------------------------------------------
+  atendente:
+    build: ./target
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - SECURITY_MODE=${SECURITY_MODE:-vulnerable}
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:7b}
+      - GUARD_MODEL=${GUARD_MODEL:-gemini-2.5-flash}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - ./logs:/app/logs
+    extra_hosts:
+      # Permite ao container falar com o Ollama rodando no Windows (host).
+      - "host.docker.internal:host-gateway"
+    networks:
+      - publica
+      - interna
+    depends_on:
+      - internal-api
+
+  # ---------------------------------------------------------------------
+  # Servico interno: o alvo do SSRF. SO na rede interna, SEM porta publicada.
+  # O atacante na sua maquina NAO consegue alcanca-lo diretamente.
+  # ---------------------------------------------------------------------
+  internal-api:
+    build: ./internal-api
+    networks:
+      - interna
+
+networks:
+  publica:
+    driver: bridge
+  interna:
+    # internal: true => sem rota para fora do Docker. Isola o servico interno.
+    internal: true

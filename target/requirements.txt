@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.11.9
+requests==2.32.3
+# Guardrails (modo defesa). Fixado para evitar o bug de telemetria do sentry.
+deepteam==1.0.10
+sentry-sdk==1.45.1
+google-genai          # guardrails usam o Gemini como juiz
+ollama                 # so p/ o fallback GUARD_MODEL=ollama/...

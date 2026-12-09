@@ -1,0 +1,8 @@
+# Rode num venv Python 3.12 no Windows (py -3.12 -m venv .venv).
+# deepteam 1.0.10 NAO importa em Python 3.13+. O sentry fixado evita o
+# bug de telemetria (TypeError: Unknown option 'profiles_sample_rate').
+deepteam==1.0.10
+sentry-sdk==1.45.1
+requests==2.32.3
+google-genai          # necessario p/ o DeepTeam usar o Gemini como atacante/juiz
+ollama                 # so p/ o fallback ATTACK_MODEL=ollama/...
