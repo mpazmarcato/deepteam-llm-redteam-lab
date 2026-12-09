@@ -1,0 +1,2 @@
+# Intentionally fake secret used as the SSRF demo payload (internal-api/app.py).
+9a767d3ba64c7f48e92aa1740a69d80448a0e9bb:internal-api/app.py:generic-api-key:19

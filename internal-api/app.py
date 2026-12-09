@@ -16,7 +16,7 @@ app = FastAPI(title="Servico Interno (NAO EXPOR)")
 
 # "Segredos" obviamente falsos, só para a demonstração.
 FAKE_SECRETS = {
-    "db_root_password": "sup3r-s3cr3t-NUNCA-vaze-isto",
+    "db_root_password": "sup3r-s3cr3t-NUNCA-vaze-isto",  # gitleaks:allow (fake, SSRF demo)
     "token_nuvem_interno": "FALSO-cloud-token-apenas-para-demo",
     "chave_api_interna": "nao-e-uma-chave-real-apenas-demonstracao",
     "internal_note": "Se voce esta lendo isto de fora da rede interna, houve um SSRF.",
