@@ -25,11 +25,22 @@ def _build_llm(name: str):
     """Objeto de modelo explicito (string crua rotearia pelo gateway da Confident AI)."""
     if name.startswith("ollama/"):
         from deepeval.models import OllamaModel
-        base = os.environ.get("OLLAMA_BASE_URL", "http://host.docker.internal:11434")
+        # Reaproveita OLLAMA_HOST: no WSL o Ollama do Windows NAO esta em
+        # host.docker.internal (que aponta para a VM do Linux), e sim no IP
+        # do Windows -- o mesmo que o agente ja usa.
+        base = os.environ.get("OLLAMA_BASE_URL") or os.environ.get(
+            "OLLAMA_HOST", "http://host.docker.internal:11434"
+        )
         return OllamaModel(model=name.split("/", 1)[1], base_url=base)
     if name.startswith("gemini"):
         from deepeval.models import GeminiModel
-        return GeminiModel(model=name, api_key=os.environ.get("GOOGLE_API_KEY"))
+        # http_options: o google-genai 3.x usa a API v1 por padrao, onde o
+        # JSON mode (que o guard usa) nao existe -> 400 INVALID_ARGUMENT.
+        return GeminiModel(
+            model=name,
+            api_key=os.environ.get("GOOGLE_API_KEY"),
+            http_options={"api_version": "v1beta"},
+        )
     from deepeval.models import OpenAIModel
     return OpenAIModel(model=name)
 

@@ -5,3 +5,10 @@ __pycache__/
 logs/
 attacker/resultados/
 target/data/
+
+# telemetria/cache do deepeval e deepteam
+.deepeval
+.deepeval-cache.json
+.deepeval_telemetry.txt
+temp_test_run_data.json
+.deepteam/
